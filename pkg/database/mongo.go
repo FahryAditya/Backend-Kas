@@ -57,7 +57,7 @@ func extractDBName(mongoURI string) string {
 			return name
 		}
 	}
-	return "kas_osis"
+	return "test"
 }
 
 func ensureIndexes(ctx context.Context, db *mongo.Database) {
