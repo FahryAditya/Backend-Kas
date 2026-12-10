@@ -5,9 +5,9 @@ import (
 	"log"
 	"time"
 
-	"kas-osis-backend/internal/config"
-	"kas-osis-backend/internal/database"
-	"kas-osis-backend/internal/models"
+	"kas-osis-backend/pkg/config"
+	"kas-osis-backend/pkg/database"
+	"kas-osis-backend/pkg/models"
 
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo/options"

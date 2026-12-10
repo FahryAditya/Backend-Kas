@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"kas-osis-backend/internal/models"
-	"kas-osis-backend/internal/response"
+	"kas-osis-backend/pkg/models"
+	"kas-osis-backend/pkg/response"
 
 	"github.com/go-chi/chi/v5"
 	"go.mongodb.org/mongo-driver/bson"

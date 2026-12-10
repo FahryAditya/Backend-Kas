@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"kas-osis-backend/internal/response"
+	"kas-osis-backend/pkg/response"
 
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"

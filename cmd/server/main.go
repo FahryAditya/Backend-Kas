@@ -9,10 +9,10 @@ import (
 	"syscall"
 	"time"
 
-	"kas-osis-backend/internal/config"
-	"kas-osis-backend/internal/database"
-	"kas-osis-backend/internal/handlers"
-	"kas-osis-backend/internal/router"
+	"kas-osis-backend/pkg/config"
+	"kas-osis-backend/pkg/database"
+	"kas-osis-backend/pkg/handlers"
+	"kas-osis-backend/pkg/router"
 )
 
 func main() {

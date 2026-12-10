@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"kas-osis-backend/internal/config"
-	"kas-osis-backend/internal/handlers"
-	"kas-osis-backend/internal/response"
+	"kas-osis-backend/pkg/config"
+	"kas-osis-backend/pkg/handlers"
+	"kas-osis-backend/pkg/response"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
