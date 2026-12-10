@@ -12,27 +12,35 @@ import (
 )
 
 var (
-	once    sync.Once
-	app     http.Handler
-	initErr error
+	mu  sync.Mutex
+	app http.Handler
 )
 
-func Handler(w http.ResponseWriter, r *http.Request) {
-	once.Do(func() {
-		cfg := config.Load()
-		db, err := database.Connect(cfg.MongoURI)
-		if err != nil {
-			initErr = err
-			return
-		}
-		h := handlers.NewHandler(db.Database, cfg)
-		app = router.New(h, cfg)
-	})
+func getApp() (http.Handler, error) {
+	mu.Lock()
+	defer mu.Unlock()
 
-	if initErr != nil {
-		response.Error(w, http.StatusInternalServerError, "Gagal terhubung ke database: "+initErr.Error())
+	if app != nil {
+		return app, nil
+	}
+
+	cfg := config.Load()
+	db, err := database.Connect(cfg.MongoURI)
+	if err != nil {
+		return nil, err
+	}
+
+	h := handlers.NewHandler(db.Database, cfg)
+	app = router.New(h, cfg)
+	return app, nil
+}
+
+func Handler(w http.ResponseWriter, r *http.Request) {
+	routerApp, err := getApp()
+	if err != nil {
+		response.Error(w, http.StatusInternalServerError, "Gagal terhubung ke database: "+err.Error())
 		return
 	}
 
-	app.ServeHTTP(w, r)
+	routerApp.ServeHTTP(w, r)
 }

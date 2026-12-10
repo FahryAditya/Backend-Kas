@@ -1,0 +1,6 @@
+.env
+Dockerfile
+tmp/
+kas-server
+kas-seed
+*.exe

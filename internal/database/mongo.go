@@ -18,14 +18,15 @@ type DB struct {
 }
 
 func Connect(mongoURI string) (*DB, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 
 	clientOpts := options.Client().
 		ApplyURI(mongoURI).
-		SetMaxPoolSize(20).
-		SetMinPoolSize(2).
-		SetServerSelectionTimeout(8 * time.Second)
+		SetMaxPoolSize(10).
+		SetMinPoolSize(1).
+		SetConnectTimeout(4 * time.Second).
+		SetServerSelectionTimeout(4 * time.Second)
 
 	client, err := mongo.Connect(ctx, clientOpts)
 	if err != nil {
